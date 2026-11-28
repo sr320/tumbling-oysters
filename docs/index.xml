@@ -10,7 +10,218 @@
 <atom:link href="https://sr320.github.io/tumbling-oysters/index.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.6.40</generator>
-<lastBuildDate>Wed, 25 Nov 2026 08:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 28 Nov 2026 08:00:00 GMT</lastBuildDate>
+<item>
+  <title>Screening Public Sea Star Data for Vibrio pectenicida</title>
+  <dc:creator>Steven Roberts</dc:creator>
+  <link>https://sr320.github.io/tumbling-oysters/posts/100-sswd-sra-screen/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><a href="https://robertslab.github.io/resources/Agentic-Coding-Tools/#five-level-rubric"><img src="https://img.shields.io/badge/AI%20Use-Level%202%20Drafting%2FCoding-yellowgreen" alt="AI Use Level 2: AI-assisted drafting or coding"></a></p>
+<section id="question" class="level2">
+<h2 class="anchored" data-anchor-id="question">Question</h2>
+<p>Now that <em>Vibrio pectenicida</em> FHCF-3 has been named as a causative agent of sea star wasting disease (<a href="https://doi.org/10.1038/s41559-025-02797-2">Prentice et al.&nbsp;2025</a>), is there enough public sequence data to find it as “contamination” in sea star datasets that were never meant to look for it?</p>
+<p>Short answer: yes. The approach has been done before in a narrow way. <a href="https://www.biorxiv.org/content/10.1101/2025.08.15.670479v1.full">Hewson 2025</a> BLASTed one 16S copy against 2013 to 2015 viromes and transcriptomes. This screen covers every Asteroidea run in SRA instead and uses NCBI’s own per-run read classifications (STAT).</p>
+</section>
+<section id="what-is-in-sra" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-in-sra">What is in SRA</h2>
+<p>Pulled run info for <code>txid7588[Organism:exp]</code> (Asteroidea) from NCBI E-utilities on 11-28-2026.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Experiments / runs</td>
+<td>4,668 / ~4,680</td>
+</tr>
+<tr class="even">
+<td>BioProjects</td>
+<td>179</td>
+</tr>
+<tr class="odd">
+<td>Total bases</td>
+<td>~30 Tb</td>
+</tr>
+<tr class="even">
+<td>RAD-seq / WGS / RNA-seq</td>
+<td>1,916 / 1,200 / 1,027</td>
+</tr>
+<tr class="odd">
+<td>Metagenomic + metatranscriptomic</td>
+<td>165</td>
+</tr>
+<tr class="even">
+<td>Top species</td>
+<td><em>Pisaster ochraceus</em> 1,196, <em>Acanthaster</em> ~1,190, <em>Patiria miniata</em> 502, <em>Pycnopodia helianthoides</em> 263</td>
+</tr>
+</tbody>
+</table>
+<p>RAD-seq and amplicon libraries are not useful here, which leaves roughly 2,500 informative runs.</p>
+</section>
+<section id="stat-pass-in-bigquery" class="level2">
+<h2 class="anchored" data-anchor-id="stat-pass-in-bigquery">STAT pass in BigQuery</h2>
+<p>The query takes every run in those 179 BioProjects. It also adds any run whose STAT profile contains at least 1,000 Asteroidea reads, which catches sea star material labelled “metagenome”. It then pulls STAT counts for Bacteria, Vibrionaceae, <em>Vibrio</em> and <em>V. pectenicida</em>.</p>
+<ul>
+<li>Query: <a href="data/asteroidea_vibrio_STAT.sql">asteroidea_vibrio_STAT.sql</a></li>
+<li>Full output, 15,747 runs: <a href="data/asteroidea_STAT_results.csv">asteroidea_STAT_results.csv</a></li>
+<li>Runs with 10 or more <em>V. pectenicida</em> reads, 499: <a href="data/vpectenicida_STAT_positives.csv">vpectenicida_STAT_positives.csv</a></li>
+</ul>
+<p>The “contains Asteroidea” clause turned out to be generous. It pulled in about 6,200 extra runs (sea cucumber, abalone, krill, lots of marine metagenomes). 3,227 runs have no STAT record, mostly bisulfite-seq.</p>
+</section>
+<section id="the-positive-control-gives-a-fingerprint" class="level2">
+<h2 class="anchored" data-anchor-id="the-positive-control-gives-a-fingerprint">The positive control gives a fingerprint</h2>
+<p>In the Prentice coelomic fluid metatranscriptomes (PRJNA1195080), 7 of 28 runs are strongly positive, with 8,600 to 432,000 <em>V. pectenicida</em> reads. In every one, STAT calls about 0.74 of the <em>Vibrio</em> reads as <em>V. pectenicida</em>. That ratio is a useful fingerprint. A run near the line probably has an FHCF-like genome in it. Runs well below it are other Vibrios that happen to share sequence with <em>V. pectenicida</em>.</p>
+<p><img src="https://sr320.github.io/tumbling-oysters/posts/100-sswd-sra-screen/images/vpec-vs-vibrio.png" class="img-fluid"></p>
+</section>
+<section id="hits" class="level2">
+<h2 class="anchored" data-anchor-id="hits">Hits</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>BioProject</th>
+<th>Data</th>
+<th>Positive (≥10 reads)</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PRJNA1195080</td>
+<td>Prentice <em>Pycnopodia</em> metatranscriptomes</td>
+<td>7 / 28</td>
+<td>8.6k to 432k reads, fraction ~0.74 (control)</td>
+</tr>
+<tr class="even">
+<td>PRJNA1550192</td>
+<td>Cal Academy <em>Pisaster</em> WGS (yellow and red samples, 2024-10-03)</td>
+<td>3 / 4</td>
+<td>5.7k to 126k reads, fraction 0.84 to 0.89</td>
+</tr>
+<tr class="odd">
+<td>PRJNA1440140</td>
+<td>Crandall (Roberts Lab) <em>Pycnopodia</em> coelomocyte RNA-seq, poly-A, lab challenges 2021 and 2022</td>
+<td>17 / 28</td>
+<td>10 to 2,100 reads; all 14 exposed animals positive (see below)</td>
+</tr>
+<tr class="even">
+<td>PRJNA1116313</td>
+<td>UGA <em>Pisaster</em> RNA-seq, 2025</td>
+<td>8 / 89</td>
+<td>34 to 464 reads, fraction 0.5 to 0.96</td>
+</tr>
+<tr class="odd">
+<td>PRJNA934423</td>
+<td>UVM <em>Pisaster</em> RNA-seq, 2023</td>
+<td>6 / 93</td>
+<td>mostly low fraction, likely cross-hits</td>
+</tr>
+</tbody>
+</table>
+<p>The Cal Academy <em>Pisaster</em> WGS is the surprise. It is a second host species, the data is total DNA, and one sample carries about 126k reads. That is probably enough to get decent coverage of the genome.</p>
+<p>Nothing in the 2015 <em>Pycnopodia</em> RNA-seq (PRJNA270176, treated or control). Nothing meaningful in the Vermont <em>Pycnopodia</em> metagenomes (one 12-read hit), and only 15 reads in the one Cornell virome that made it in.</p>
+<p>Of the environmental metagenomes, 454 runs have <em>V. pectenicida</em> calls, but nearly all sit well below the line. The one to look at is a 2016 J. Craig Venter Institute marine metagenome (PRJNA320636), with a fraction around 0.5 and about 1,100 reads.</p>
+</section>
+<section id="prjna1440140-exposed-vs-control" class="level2">
+<h2 class="anchored" data-anchor-id="prjna1440140-exposed-vs-control">PRJNA1440140: exposed vs control</h2>
+<p>PRJNA1440140 is Grace Crandall’s work here in the lab, “Genome-Resolved Antibacterial Immune Response Conserved in Juvenile and Adult Sunflower Sea Stars”, submitted 2026-03-19. Grace is also an author on Prentice et al.&nbsp;2025. It is poly-A coelomocyte RNA-seq from two lab SSWD challenge experiments: adults in October 2021, and adults plus juveniles in July 2022. Treatment comes from the BioSample attributes.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 15%">
+<col style="width: 8%">
+<col style="width: 15%">
+<col style="width: 43%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>Treatment</th>
+<th>Runs</th>
+<th>≥10 reads</th>
+<th>Median <em>V. pectenicida</em> reads</th>
+<th>Max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2021</td>
+<td>Exposed</td>
+<td>8</td>
+<td>8</td>
+<td>439</td>
+<td>1,111</td>
+</tr>
+<tr class="even">
+<td>2021</td>
+<td>Control</td>
+<td>8</td>
+<td>3</td>
+<td>8</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>2022</td>
+<td>Exposed</td>
+<td>6</td>
+<td>6</td>
+<td>403</td>
+<td>2,099</td>
+</tr>
+<tr class="even">
+<td>2022</td>
+<td>Control</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>Every exposed animal carries the signal, and among exposed animals the fraction of <em>Vibrio</em> reads called <em>V. pectenicida</em> is 0.55 to 0.75, close to the Prentice 0.74. Controls top out at 20 reads. This is the cleanest result in the screen. It comes from libraries built for a different question (host immune response), from poly-A libraries that should have depleted bacteria, and from challenges run before FHCF-3 was isolated in February 2024. The 9 to 20 reads in three 2021 controls could be index cross-talk or real low-level presence; read mapping should sort that out.</p>
+<p>Per-run table: <a href="data/PRJNA1440140_treatment_vpec.csv">PRJNA1440140_treatment_vpec.csv</a></p>
+</section>
+<section id="caveats" class="level2">
+<h2 class="anchored" data-anchor-id="caveats">Caveats</h2>
+<ul>
+<li>STAT cannot separate FHCF-3 from other <em>V. pectenicida</em> strains.</li>
+<li>Poly-A RNA-seq is depleted for bacteria, so finding no reads does not mean the bacterium was absent.</li>
+<li>STAT has not been run on every run, especially the newest ones.</li>
+<li>The disease state of the Cal Academy <em>Pisaster</em> samples is not in the sample names. Check the BioSamples or ask the submitters.</li>
+</ul>
+</section>
+<section id="next" class="level2">
+<h2 class="anchored" data-anchor-id="next">Next</h2>
+<ul>
+<li>Map the 34 high-fraction runs, plus the Prentice negatives as controls, against the FHCF-3 genome (JBLZMR000000000) and a panel of related Vibrio genomes. Look at coverage breadth and at the three aerolysin-like toxin genes.</li>
+<li>Start with the Cal Academy <em>Pisaster</em> runs and try strain-level variant calls against FHCF-3.</li>
+<li>Pull the Hewson-era viromes directly by BioProject. They are labelled “viral metagenome” and were mostly missed by the organism filter.</li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Genomics</category>
+  <category>Computing</category>
+  <guid>https://sr320.github.io/tumbling-oysters/posts/100-sswd-sra-screen/</guid>
+  <pubDate>Sat, 28 Nov 2026 08:00:00 GMT</pubDate>
+  <media:content url="https://sr320.github.io/tumbling-oysters/posts/100-sswd-sra-screen/images/vpec-vs-vibrio.png" medium="image" type="image/png" height="113" width="144"/>
+</item>
 <item>
   <title>Co-folding the Sea Louse Secretome Against the Salmon Skin Interface</title>
   <dc:creator>Steven Roberts</dc:creator>
@@ -4541,104 +4752,6 @@ font-style: inherit;">'</span> output/12-compare-genomes/assembly_stats.tsv</spa
   <guid>https://sr320.github.io/tumbling-oysters/posts/81-trout-mapping-diff/</guid>
   <pubDate>Sat, 04 Jul 2026 07:00:00 GMT</pubDate>
   <media:content url="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-genome-sv/plots/03_plotsr_lean_vs_sisco.png" medium="image" type="image/png"/>
-</item>
-<item>
-  <title>Beyond AUC</title>
-  <dc:creator>Steven Roberts</dc:creator>
-  <link>https://sr320.github.io/tumbling-oysters/posts/80-sormi-post-mort/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<p><a href="https://robertslab.github.io/resources/Agentic-Coding-Tools/#five-level-rubric"><img src="https://img.shields.io/badge/AI%20Use-Level%202%20Drafting%2FCoding-yellowgreen" alt="AI Use Level 2: AI-assisted drafting or coding"></a></p>
-<p><img src="https://sr320.github.io/tumbling-oysters/posts/80-sormi-post-mort/images/clipboard-3088985903.png" class="img-fluid"></p>
-<p>Based on the combined examination of resazurin results to date, the best experiment design should optimize for <strong>dynamic curve-shape metrics</strong>, not just endpoint fluorescence. <strong>A full notebook post is upcoming</strong></p>
-<p>The strongest recurring family-separating metrics were:</p>
-<ul>
-<li><p><strong>Early response/capacity:</strong> <code>auc_early</code>, <code>initial_slope</code>, <code>auc_total</code></p></li>
-<li><p><strong>Depression/stress trajectory:</strong> <code>delta_auc_late_minus_early</code>, <code>min_slope</code>, <code>metabolic_depression_index</code>, <code>depression_abs</code></p></li>
-<li><p><strong>Endpoint/scope metrics:</strong> <code>final_delta</code>, <code>metabolic_scope</code>, <code>peak_value</code></p></li>
-<li><p><strong>Timing metrics:</strong> <code>time_to_vmax</code>, <code>inflection_time</code></p></li>
-</ul>
-<p>But one big caution: <code>trough_value</code> dominates several older experiments. That may be biologically real, but it can also reflect <strong>plate/family confounding or baseline/blank-correction structure</strong>, especially if families were grouped by plate. I would not design future experiments around trough alone.</p>
-<p><strong>Recommended Experiment Design</strong></p>
-<p>Run future assays with enough time resolution to estimate both early activation and late depression:</p>
-<ul>
-<li><p><strong>T0</strong></p></li>
-<li><p><strong>0.5 h</strong></p></li>
-<li><p><strong>1 h</strong></p></li>
-<li><p><strong>1.5 h</strong></p></li>
-<li><p><strong>2 h</strong></p></li>
-<li><p><strong>3 h</strong></p></li>
-<li><p><strong>4 h</strong></p></li>
-<li><p>Optional: <strong>6 h</strong> if testing freshwater or slower RT responses</p></li>
-<li><p>Optional: <strong>24 h+</strong> only if the goal is long-term metabolic depression/recovery</p></li>
-</ul>
-<p>For heat-stress experiments, the most useful window appears to be <strong>0-4 h</strong>, with dense early sampling. The <code>20260624-mgig-33C</code> experiment only had 0, 1, 2, 3 h and produced weak family separation, so I would extend that to at least 4 h and add 0.5/1.5 h.</p>
-<p><strong>Best Conditions To Prioritize</strong></p>
-<p>I’d prioritize:</p>
-<ol type="1">
-<li><p><strong>36C heat stress, 0-4 h, dense early sampling</strong></p>
-<ul>
-<li>Good for <code>initial_slope</code>, <code>time_to_vmax</code>, <code>inflection_time</code>, <code>metabolic_scope</code>, <code>delta_auc_late_minus_early</code>.</li>
-</ul></li>
-<li><p><strong>Freshwater/heat stress, 0-32 h or 0-48 h</strong></p>
-<ul>
-<li>Stronger family signals in existing data, especially AUC and depression/recovery metrics.</li>
-</ul></li>
-<li><p><strong>Avoid relying on 33C short-duration assays alone</strong></p>
-<ul>
-<li>The 20260624 33C run had the weakest separation; useful, but not ideal as the main discriminating assay.</li>
-</ul></li>
-</ol>
-<p><strong>Most Important Design Fix</strong></p>
-<p>Randomize families across plates, wells, and rounds.</p>
-<p>Do not put one family mostly on one plate. The best metrics should distinguish family biology, not plate effects. Ideally:</p>
-<ul>
-<li><p>Each plate contains multiple families.</p></li>
-<li><p>Each family appears on multiple plates.</p></li>
-<li><p>Blanks are included on every plate.</p></li>
-<li><p>Round is balanced across families.</p></li>
-<li><p>Use the same timepoints for all plates/rounds.</p></li>
-<li><p>Keep oyster size measurements; use <code>metabolism_per_area_mm2_measurement</code> as the primary normalized metric.</p></li>
-</ul>
-<p><strong>Replication</strong></p>
-<p>Aim for at least:</p>
-<ul>
-<li><p><strong>10-12 oysters per family per condition</strong></p></li>
-<li><p>Preferably spread across <strong>2-3 rounds</strong></p></li>
-<li><p>Each family represented in each round</p></li>
-</ul>
-<p>The signal improved when experiments had enough individuals and enough timepoints to estimate curve shape.</p>
-<p><strong>Practical Recommendation</strong></p>
-<p>For the next family-comparison assay, I’d run:</p>
-<p><code>36C heat stress, sampled at 0, 0.5, 1, 1.5, 2, 3, 4 h</code></p>
-<p>Primary metrics to evaluate:</p>
-<ul>
-<li><p><code>initial_slope</code></p></li>
-<li><p><code>auc_early</code></p></li>
-<li><p><code>vmax</code></p></li>
-<li><p><code>time_to_vmax</code></p></li>
-<li><p><code>metabolic_scope</code></p></li>
-<li><p><code>delta_auc_late_minus_early</code></p></li>
-<li><p><code>min_slope</code></p></li>
-<li><p><code>metabolic_depression_index</code></p></li>
-<li><p><code>stability_cv</code></p></li>
-</ul>
-<p>Then, if freshwater stress is biologically central, run a second longer assay:</p>
-<p><code>freshwater stress, sampled at 0, 1, 2, 4, 8, 24, 32 or 48 h</code></p>
-<p>That one should emphasize AUC, late/early AUC ratio, final delta, and depression/recovery metrics.</p>
-
-
-
- ]]></description>
-  <category>Aquaculture</category>
-  <category>Computing</category>
-  <guid>https://sr320.github.io/tumbling-oysters/posts/80-sormi-post-mort/</guid>
-  <pubDate>Sat, 04 Jul 2026 07:00:00 GMT</pubDate>
-  <media:content url="https://sr320.github.io/tumbling-oysters/posts/80-sormi-post-mort/images/clipboard-3088985903.png" medium="image" type="image/png" height="65" width="144"/>
 </item>
 </channel>
 </rss>
