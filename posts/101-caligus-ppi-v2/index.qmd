@@ -12,7 +12,7 @@ author:
     affiliation: Professor, UW - School of Aquatic and Fishery Sciences
     affiliation-url: https://robertslab.info
   #url:  # self-defined
-draft: true # setting this to `true` will prevent your post from appearing on your listing page until you're ready!
+draft: false # setting this to `true` will prevent your post from appearing on your listing page until you're ready!
 format:
   html:
     toc: false            # ← enable TOC
@@ -39,8 +39,6 @@ Round 2 was designed to fix the denominator rather than to fold more of the same
 1.  **Fold where the prior is high.** Restrict to the protease / protease-inhibitor axis, where round 1's defensible hits had clustered, and enumerate it exhaustively with class matching rather than sampling it.
 2.  **Measure the background properly.** Add a random arm large enough to estimate the base rate, drawn as a grid so its alignment cost stays affordable.
 3.  **Remove round 1's known defects before folding** — the two host-accessibility rules, the degraded-catalytic proteases, redundancy within families, and the seed-depth confound.
-
-The pre-campaign rationale and selection rules are in [`v2_design_note.md`](data/v2_design_note.md).
 
 ## Campaign as executed
 
@@ -160,8 +158,6 @@ A fourth observation spans all of them: **none of the 17 hit chains has a Hamilt
 
 All tables are in this post's `data/` folder.
 
--   [`v2_findings_report.md`](data/v2_findings_report.md) — the full report this post condenses
--   [`v2_design_note.md`](data/v2_design_note.md) — pre-campaign design rationale and selection rules
 -   [`v2_arm_rates.tsv`](data/v2_arm_rates.tsv) — per-arm pass rates and bootstrap intervals
 -   [`v2_structural_calibration.tsv`](data/v2_structural_calibration.tsv) — thresholds, AUROCs and FPRs against five nulls
 -   [`v2_structural_hits.tsv`](data/v2_structural_hits.tsv) — all 214 passing pairs, annotated, ranked by ipSAE
