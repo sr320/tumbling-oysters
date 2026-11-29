@@ -1,0 +1,7 @@
+arm	n_pairs	n_louse_chains	n_hits	rate_pct	cluster_ci_lo	cluster_ci_hi	rule	null_rate_R1_pct
+F1_louseInh_x_salmonProt	3491	75	177	5.07	2.3	8.424	ipsae_reimpl>=0.7007 AND if_plddt>=78.39	0.049
+C_shuffled_matched_F1	150	65	1	0.667	0.0	2.222	ipsae_reimpl>=0.7007 AND if_plddt>=78.39	0.049
+F2_louseProt_x_salmonInh	5683	164	33	0.581	0.33	0.877	ipsae_reimpl>=0.7007 AND if_plddt>=78.39	0.049
+R2_uniform_ranked55k	937	347	2	0.213	0.0	0.542	ipsae_reimpl>=0.7007 AND if_plddt>=78.39	0.049
+R1_random_grid_64x32	2040	64	1	0.049	0.0	0.147	ipsae_reimpl>=0.7007 AND if_plddt>=78.39	0.049
+C_shuffled_matched_F2	150	89	0	0.0	0.0	0.0	ipsae_reimpl>=0.7007 AND if_plddt>=78.39	0.049
