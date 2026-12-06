@@ -1,0 +1,110 @@
+---
+title: "El Niño Pilot: Reading Grace's Summary"
+description: "Notes on the September oyster El Niño exposure pilot, summarized by Grace Crandall"
+categories: ["Aquaculture", "Reading Notes"] #choose "Aquaculture", "Computing", "Epigenetics", "Genomics", "Lab Updates", "Reading Notes", "Transcriptomics"
+#citation:
+date: 12-06-2026
+image: "images/elnino-survival-chart.png"
+author:
+  - name: Steven Roberts
+    url:
+    orcid: 0000-0001-8302-1138
+    affiliation: Professor, UW - School of Aquatic and Fishery Sciences
+    affiliation-url: https://robertslab.info
+  #url:  # self-defined
+draft: true # setting this to `true` will prevent your post from appearing on your listing page until you're ready!
+format:
+  html:
+    toc: true            # ← enable TOC
+    toc-location: left   # or: right, body
+    toc-depth: 3         # how many heading levels to show
+    code-fold: FALSE
+    code-tools: true
+    code-copy: true
+    highlight-style: github
+    code-overflow: wrap
+#runtime: shiny
+---
+
+<a href="https://robertslab.github.io/resources/Agentic-Coding-Tools/#five-level-rubric"><img src="https://img.shields.io/badge/AI%20Use-Level%202%20Drafting%2FCoding-yellowgreen" alt="AI Use Level 2: AI-assisted drafting or coding"/></a>
+
+## Credit where it's due
+
+This post is entirely a read of [Grace Crandall's "Oyster El Niño Summary"](https://grace-ac.github.io/El-nino-summary/), posted October 20, 2026. The experiment, the daily checks, the logs, and the figures are hers (with Ariana, Chris, and B). Go read the original — what follows is just my notes on it.
+
+## The pilot
+
+Two tanks, set up September 11 by Grace and Ariana ([Ariana's setup post](https://ahuffmyer.github.io/posts/2026-09-11-el-nino-pilot-setup.html)):
+
+| treatment | temp | salinity | feeding |
+|-----------|------|----------|---------|
+| El Niño   | 26 C | 30 psu   | 1x/week |
+| Control   | 18 C | 20 psu   | 3x/week |
+
+Five bags per tank, 50 oysters per bag, labeled by family group — 250 oysters per tank. Temperature and salinity checked daily through 9/17, mortality checks through 9/21.
+
+![](images/elnino-setup.jpg)
+
+The longer-term design is 10 days of exposure before outplanting for a couple of weeks. This was the pilot to see whether the conditions hold and the animals survive them.
+
+## Conditions as delivered
+
+Neither tank held its target, and the two missed in opposite directions.
+
+![](images/elnino-tempsal-chart.png)
+
+The El Niño tank started at 26 C and settled around 21–22 C for most of the week, while its salinity climbed from 31 to 36 psu before dropping back to 31 on 9/17 — consistent with evaporation concentrating the tank and then a water change. The control tank drifted the other way: temperature fell from 19 C to about 13.5 C by 9/14 and stayed there, so the contrast was closer to 21 vs 13 C than the intended 26 vs 18. Control salinity sat at 19–20 psu, which is the one number that landed on target.
+
+Worth noting that the delivered El Niño treatment was *milder* in temperature than designed and *more extreme* in salinity.
+
+## What happened
+
+![](images/elnino-survival-chart.png)
+
+All six El Niño families collapsed. OA_06 through OA_10 fall steadily from 9/11 and are at roughly 0–10% survival by 9/18, essentially flat thereafter; OA_15 drops to about 0.64 by 9/18. The six control families stay between 0.88 and 1.00 for the whole period. There is no overlap between the two groups and no obvious family ranking within the El Niño tank — they all went.
+
+Grace flags two caveats in her own post that are worth repeating here:
+
+-   Measured temperature and salinity drifted from the targets, as above. So "26 C / 30 psu" is a nominal treatment, not a delivered one.
+-   Some mortality counts look wrong. OA_06 ends slightly below zero survival, which she attributes to a few miscounted oysters.
+
+No statistics, no effect sizes — appropriately, since this is a pilot with n=1 tank per treatment. The tank is the experimental unit here, so family-level differences in mortality can't be separated from tank effects.
+
+## What I take from it
+
+The useful result of a pilot is usually a design change, and this one points at a few.
+
+**The treatment is past the point of interest.** Near-total mortality in every family by day 7 means the exposure isn't resolving variation in tolerance — it's just lethal, and it got there well before the 10 days the real design calls for. Sobering that it did this at a delivered 21–22 C rather than the intended 26 C. Either back off, or shorten the exposure a lot.
+
+**Temperature and salinity are confounded with feeding here.** The El Niño tank got warmer, saltier, *and* less food — and given how modest the realized temperature difference was, the 36 psu excursion and the once-weekly feeding are at least as plausible as heat for what killed these animals. Any of the three could be driving it. That's a defensible choice for a pilot meant to mimic a scenario, but when this becomes the real experiment it's worth deciding whether the question is about El Niño conditions as a package or about temperature specifically.
+
+**Sort out the counting, and close the monitoring gap.** Negative survival is a bookkeeping problem, not a biology problem, and it's much cheaper to fix now than after a 10-day exposure with outplanting behind it. The temperature and salinity record also stops on 9/17 while mortality runs to 9/21, so the conditions during the last and most lethal stretch aren't documented.
+
+All three figures above are Grace's, reproduced from her post.
+
+## A simpler next experiment
+
+Here's what I'd run next. One family, three temperatures, two weeks. The goal is narrow on purpose: find an exposure that kills *some* oysters rather than all of them, and know that temperature is what did it.
+
+**One factor.** Temperature only. Salinity at 20 psu and feeding 3x/week held common across every tank. The pilot's package treatment told us the package is lethal; it can't say whether that was heat, the 36 psu excursion, or once-weekly feeding. Salinity gets its own run later if this one warrants it.
+
+**One family.** Dropping to a single family is what buys the replication — all the animals go into answering one question instead of six. Family differences are the eventual point, but they're unanswerable until we know what exposure leaves survivors to differ. Which family is worth a conversation: OA_15 held on longest in the pilot, which makes it the one most likely to produce a graded response rather than a cliff, but its line only starts on 9/16 so I'd want to look at the raw sheet before settling on it.
+
+**Three temperatures, two tanks each.** 18, 22, 26 C — control, the gap the pilot skipped over, and the original target. Six tanks, so tank is replicated within treatment and tank effects can finally be separated from treatment effects. That separation is the single biggest thing the pilot was missing.
+
+**30 oysters per tank**, bagged, assigned at random: 180 animals total. Smaller than the pilot and spread across a real design.
+
+**Fourteen days, counted daily.** Mortality every day in every tank with no gaps, and a count sheet set up so a bag's cumulative deaths can't exceed what went in. Temperature and salinity logged for the full 14 days — ideally a logger per tank, given how far the pilot tanks drifted between spot checks.
+
+**What success looks like.** Survival high at 18 C, low at 26 C, and 22 C somewhere in between. The 22 C result is really what this experiment is for: the pilot's tanks sat at 21–22 C for most of a week and everything died, so if 22 C here is survivable, something other than temperature was doing the killing.
+
+**What would make me rethink.** If 22 and 26 both go to near-total mortality, the interesting range is below 22 and the next run is 18/20/22. If nothing dies at 26 C, then the pilot's mortality was salinity or starvation, and the whole line of questioning moves.
+
+Two things to settle before setting it up: whether six tanks at three setpoints is feasible with the chillers and heaters on hand, and what the animals' holding history is — the pilot families went into a 26 C tank from some prior condition, and if that transition was abrupt it's part of the story.
+
+## Links from Grace's post
+
+-   [Temperature and salinity log](https://docs.google.com/spreadsheets/d/1tch8kVz8yiqR6oj9pwTHB4RDUDN6DQ9MfLTXAMCRxPY/edit?gid=0#gid=0)
+-   [Mortality log](https://docs.google.com/spreadsheets/d/1tch8kVz8yiqR6oj9pwTHB4RDUDN6DQ9MfLTXAMCRxPY/edit?gid=1927145502#gid=1927145502)
+-   [Grace's oyster bucket check log](https://grace-ac.github.io/oysterbucket-checks/)
+-   B Roberts on the mortality checks: [Sept 18](https://genefish.wordpress.com/2026/09/18/checking-oyster-mortality-in-el-nino-experiment/), [Sept 21](https://genefish.wordpress.com/2026/09/21/sept-21st-oyster-inventory-combining-el-nino-bags-and-resazurin-assays/)
