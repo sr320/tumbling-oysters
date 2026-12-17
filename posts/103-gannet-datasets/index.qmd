@@ -1,0 +1,162 @@
+---
+title: "What Sequence Data Is on Gannet"
+description: "Raw reads staged on gannet for eight active projects, as of December 17, 2026"
+categories: ["Genomics", "Computing"] #choose "Aquaculture", "Computing", "Epigenetics", "Genomics", "Lab Updates", "Reading Notes", "Transcriptomics"
+#citation:
+date: 12-17-2026
+#image: "" # finding a good image
+author:
+  - name: Steven Roberts
+    url:
+    orcid: 0000-0001-8302-1138
+    affiliation: Professor, UW - School of Aquatic and Fishery Sciences
+    affiliation-url: https://robertslab.info
+  #url:  # self-defined
+draft: false # setting this to `true` will prevent your post from appearing on your listing page until you're ready!
+format:
+  html:
+    toc: true            # ← enable TOC
+    toc-location: left   # or: right, body
+    toc-depth: 3         # how many heading levels to show
+    code-fold: FALSE
+    code-tools: true
+    code-copy: true
+    highlight-style: github
+    code-overflow: wrap
+#runtime: shiny
+---
+
+<a href="https://robertslab.github.io/resources/Agentic-Coding-Tools/#five-level-rubric"><img src="https://img.shields.io/badge/AI%20Use-Level%202%20Drafting%2FCoding-yellowgreen" alt="AI Use Level 2: AI-assisted drafting or coding"/></a>
+
+Several projects are now staging reads on gannet, so here is one list of what is there. This is a snapshot from the morning of December 17, 2026: eight projects, 261 datasets, about 19.6 TB of raw reads. Most of it is public data mirrored from NCBI and ENA. The exceptions are the lake trout PacBio HiFi genomes and the Atlantic salmon WGBS libraries.
+
+The general setup is that gannet holds the reads and the results, and Hyak and raven do the computing.
+
+| Project | Species | Datasets | TB | Reads |
+|---|---|---:|---:|---|
+| [Herring copy number](https://sr320.github.io/project-herring-copy/) | Atlantic and Pacific herring | 13 | 7.6 | [raw](https://gannet.fish.washington.edu/v1_web/project-herring-copy/raw/) |
+| [White Whale](https://robertslab.github.io/project-white-whale/) | Pacific oyster | 20 | 5.2 | [raw](https://gannet.fish.washington.edu/v1_web/project-white-whale/raw/) |
+| [Zostera copy number](https://sr320.github.io/project-zostera-copy/) | Eelgrass | 210 | 4.4 | [raw](https://gannet.fish.washington.edu/v1_web/project-zostera-copy/raw/) |
+| [AREE](https://github.com/sr320/AREE) | Oysters | 10 | 2.2 | [raw](https://gannet.fish.washington.edu/v1_web/aree/raw/) |
+| [Nama Cush](https://sr320.github.io/project-nama-cush/) | Lake trout | 7 | 0.9 | [raw](https://gannet.fish.washington.edu/v1_web/project-nama-cush/raw/) |
+| [Red Whale](https://sr320.github.io/project-red-whale/) | Eastern oyster | 2 | 0.6 | [raw](https://gannet.fish.washington.edu/v1_web/project-red-whale/raw/) |
+| [Salmon IPNV](https://sr320.github.io/project-ssal-ipn/) | Atlantic salmon | 1 | 0.09 | [raw](https://gannet.fish.washington.edu/v1_web/project-ssal-ipn/raw/) |
+| [Pink Duck](https://sr320.github.io/project-pink-duck/) | Eastern oyster | 1 | 0.04 | [raw](https://gannet.fish.washington.edu/v1_web/project-pink-duck/raw/) |
+
+Three datasets are listed under both White Whale and AREE. They share disk space, so the total counts them once.
+
+Every dataset, with file counts, sizes and links, is in [gannet_datasets.csv](data/gannet_datasets.csv). In the mirrored projects, each BioProject has its own folder, `raw/<ACCESSION>/`.
+
+## Pacific oyster methylation (White Whale)
+
+| Accession | Study | GB |
+|---|---|---:|
+| PRJNA609264 | FALLET2022, microbial exposure, transgenerational | 916 |
+| PRJEB60400 | GAWRA2023, POMS adaptation | 745 |
+| PRJEB105019 | DECICOMP2025, POMS and age | 711 |
+| PRJEB81880 | VALDIVIESO2025, POMS resistant and susceptible | 625 |
+| PRJEB58545 | PESTO2022 | 599 |
+| PRJNA807732 | WANG2023, tidal, transgenerational | 289 |
+| PRJNA682817 | ROBERTS2022, pH and ploidy | 160 |
+| PRJNA806944 | WHOI2022, gonad, low pH | 157 |
+| PRJNA562805 | WANG2020, tidal heat | 150 |
+| PRJNA684407 | OUC2023, triploid gonad | 139 |
+| PRJNA690951 | CIBNOR2021, heat (RRBS) | 137 |
+| PRJNA1113357 | OUC2025, *Vibrio alginolyticus*, gill | 118 |
+| PRJNA678408 | UW2020, ploidy, desiccation and heat | 100 |
+| PRJNA291364 | PERPIGNAN2016, parental diuron | 96 |
+| PRJNA833956 | OUC2024, growth strains | 72 |
+| PRJNA689936 | IOCAS2021, wild tidal | 56 |
+| PRJNA173440 | WANG2014, first methylomes | 39 |
+| PRJNA213124 | ROBERTSLAB2013, epigenomics | 36 |
+| PRJNA324546 | RIVIERE2017, development (MeDIP) | 10 |
+| PRJNA802599 | CEMM2023, 580-species RRBS (*C. gigas* runs only) | 7 |
+
+## Oyster resilience (AREE)
+
+| Accession | Study | GB |
+|---|---|---:|
+| PRJEB105019 | DECICOMP2025 (shared with White Whale) | 711 |
+| PRJEB81880 | VALDIVIESO2025 (shared with White Whale) | 625 |
+| PRJNA1329250 | CALLA2026, OsHV | 244 |
+| PRJNA970954 | WANG2024, heat, gill | 162 |
+| PRJNA562805 | WANG2020 (shared with White Whale) | 150 |
+| PRJNA909786 | SCHWANER2024, OA and *Vibrio* | 85 |
+| PRJNA826964 | IOCAS2022, OA and energy | 62 |
+| PRJNA951908 | LI2023, cold and growth, spat | 59 |
+| PRJNA1244231 | IOCAS2026, ERK and heat, RNA-seq | 41 |
+| PRJNA1196326 | IOCAS2024, OA, transgenerational | 18 |
+
+## Eastern oyster (Red Whale and Pink Duck)
+
+| Accession | Study | Project | GB |
+|---|---|---|---:|
+| PRJNA1089235 | VENKATARAMAN2024, pCO2, gonad | Red Whale | 616 |
+| PRJNA899931 | URI2022, nutrient enrichment, gut | Pink Duck | 43 |
+| PRJNA513384 | VENKATARAMAN2020, OA, gonad | Red Whale | 30 |
+
+Red Whale also has [processed methylomes](https://gannet.fish.washington.edu/v1_web/project-red-whale/methylomes/) on gannet for seven studies, including five whose reads are not in its folder.
+
+## Herring
+
+| Accession | Dataset | GB |
+|---|---|---:|
+| PRJNA642736 | Atlantic and Pacific, pools and individuals, 1979-2013 | 2,548 |
+| PRJNA930418 | NW Atlantic | 1,252 |
+| PRJNA972458 | Pacific, Canada and USA, 1991-2017 | 983 |
+| PRJNA356817 | Atlantic, deep | 830 |
+| PRJNA1137584 | Baltic, 2020-2022 | 498 |
+| PRJEB32358 | Baltic, deep | 382 |
+| PRJNA1356517 | Pacific, USA, 1996-2023 | 270 |
+| PRJEB25669 | Faroe Islands, 2015-2017 | 270 |
+| PRJNA338612 | North Atlantic, 2014 | 246 |
+| PRJNA1023520 | Fish with haplotype-resolved assemblies (truth set) | 215 |
+| PRJNA179107 | Early Atlantic pools | 69 |
+| PRJNA179110 | Early Atlantic pools | 38 |
+| PRJNA179109 | Early Atlantic pools | 37 |
+
+Fourteen runs from the early pools were left out because the deposited files failed the mirror's checks.
+
+## Eelgrass
+
+| Accession | Dataset | GB |
+|---|---|---:|
+| 201 BioProjects | JGI range-wide panel, one BioProject per plant | 2,059 |
+| PRJNA887384 | Bodega Harbor and Tomales Bay, 240 plants | 794 |
+| PRJNA891275 | Atlantic Canada, James Bay, New England, Vancouver | 443 |
+| PRJNA1237350 | California truth set | 329 |
+| PRJNA41721 | v1/v2 reference clone | 270 |
+| PRJNA701932 | v3.1 reference clone | 208 |
+| PRJNA806459 | Two Bodega Harbor clones in culture | 154 |
+| PRJNA972892 | Finnish clone, 5 ramets | 72 |
+| PRJNA575339 | Finnish clone, 10 runs | 64 |
+| PRJNA887464 | Bodega Harbor common garden | 53 |
+
+This is the one mirror still going. Four datasets are not there yet:
+
+| Accession | Dataset | Expected GB | Status |
+|---|---|---:|---|
+| PRJNA1029757 | Two Kiel seedlings | 225 | In progress |
+| PRJNA557092 | Finnish clone, 27 runs | 722 | Queued |
+| PRJNA1025927 | Estonian and Kiel clonal lineages | 802 | Queued |
+| PRJEB50028 | Norway | 136 | Failing checks from both ENA and NCBI |
+
+## Lake trout
+
+| Dataset | What | GB |
+|---|---|---:|
+| PRJNA795963 | RAD-seq, lean x siscowet families | 242 |
+| PRJNA1077361 | WGS, lean and siscowet | 218 |
+| PRJNA682236 | RNA-seq | 161 |
+| PRJNA359354 | GBS, four ecotypes | 112 |
+| PRJNA1565482 | RAD-seq, three ecotypes | 69 |
+| `hifi` | PacBio HiFi, eight fish | 65 |
+| PRJNA316738 | Liver RNA-seq, lean and siscowet | 13 |
+
+## Atlantic salmon
+
+Eighteen head kidney WGBS libraries from the IPNV challenge, three groups of six, 85 GB.
+
+## What is not on this list
+
+Older datasets on gannet are not covered here, including Olympia oyster low-coverage WGS, Chilean oyster, *Mytilus*, sea lice and cod. Neither are results, such as alignments, methylomes and copy number calls. Those are linked from the project dashboards.

@@ -10,7 +10,567 @@
 <atom:link href="https://sr320.github.io/tumbling-oysters/index.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.6.40</generator>
-<lastBuildDate>Sat, 28 Nov 2026 08:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 08:00:00 GMT</lastBuildDate>
+<item>
+  <title>What Sequence Data Is on Gannet</title>
+  <dc:creator>Steven Roberts</dc:creator>
+  <link>https://sr320.github.io/tumbling-oysters/posts/103-gannet-datasets/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><a href="https://robertslab.github.io/resources/Agentic-Coding-Tools/#five-level-rubric"><img src="https://img.shields.io/badge/AI%20Use-Level%202%20Drafting%2FCoding-yellowgreen" alt="AI Use Level 2: AI-assisted drafting or coding"></a></p>
+<p>Several projects are now staging reads on gannet, so here is one list of what is there. This is a snapshot from the morning of December 17, 2026: eight projects, 261 datasets, about 19.6 TB of raw reads. Most of it is public data mirrored from NCBI and ENA. The exceptions are the lake trout PacBio HiFi genomes and the Atlantic salmon WGBS libraries.</p>
+<p>The general setup is that gannet holds the reads and the results, and Hyak and raven do the computing.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Species</th>
+<th style="text-align: right;">Datasets</th>
+<th style="text-align: right;">TB</th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://sr320.github.io/project-herring-copy/">Herring copy number</a></td>
+<td>Atlantic and Pacific herring</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">7.6</td>
+<td><a href="https://gannet.fish.washington.edu/v1_web/project-herring-copy/raw/">raw</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://robertslab.github.io/project-white-whale/">White Whale</a></td>
+<td>Pacific oyster</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">5.2</td>
+<td><a href="https://gannet.fish.washington.edu/v1_web/project-white-whale/raw/">raw</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://sr320.github.io/project-zostera-copy/">Zostera copy number</a></td>
+<td>Eelgrass</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">4.4</td>
+<td><a href="https://gannet.fish.washington.edu/v1_web/project-zostera-copy/raw/">raw</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/sr320/AREE">AREE</a></td>
+<td>Oysters</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2.2</td>
+<td><a href="https://gannet.fish.washington.edu/v1_web/aree/raw/">raw</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://sr320.github.io/project-nama-cush/">Nama Cush</a></td>
+<td>Lake trout</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.9</td>
+<td><a href="https://gannet.fish.washington.edu/v1_web/project-nama-cush/raw/">raw</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://sr320.github.io/project-red-whale/">Red Whale</a></td>
+<td>Eastern oyster</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.6</td>
+<td><a href="https://gannet.fish.washington.edu/v1_web/project-red-whale/raw/">raw</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://sr320.github.io/project-ssal-ipn/">Salmon IPNV</a></td>
+<td>Atlantic salmon</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.09</td>
+<td><a href="https://gannet.fish.washington.edu/v1_web/project-ssal-ipn/raw/">raw</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://sr320.github.io/project-pink-duck/">Pink Duck</a></td>
+<td>Eastern oyster</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.04</td>
+<td><a href="https://gannet.fish.washington.edu/v1_web/project-pink-duck/raw/">raw</a></td>
+</tr>
+</tbody>
+</table>
+<p>Three datasets are listed under both White Whale and AREE. They share disk space, so the total counts them once.</p>
+<p>Every dataset, with file counts, sizes and links, is in <a href="data/gannet_datasets.csv">gannet_datasets.csv</a>. In the mirrored projects, each BioProject has its own folder, <code>raw/&lt;ACCESSION&gt;/</code>.</p>
+<section id="pacific-oyster-methylation-white-whale" class="level2">
+<h2 class="anchored" data-anchor-id="pacific-oyster-methylation-white-whale">Pacific oyster methylation (White Whale)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Accession</th>
+<th>Study</th>
+<th style="text-align: right;">GB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PRJNA609264</td>
+<td>FALLET2022, microbial exposure, transgenerational</td>
+<td style="text-align: right;">916</td>
+</tr>
+<tr class="even">
+<td>PRJEB60400</td>
+<td>GAWRA2023, POMS adaptation</td>
+<td style="text-align: right;">745</td>
+</tr>
+<tr class="odd">
+<td>PRJEB105019</td>
+<td>DECICOMP2025, POMS and age</td>
+<td style="text-align: right;">711</td>
+</tr>
+<tr class="even">
+<td>PRJEB81880</td>
+<td>VALDIVIESO2025, POMS resistant and susceptible</td>
+<td style="text-align: right;">625</td>
+</tr>
+<tr class="odd">
+<td>PRJEB58545</td>
+<td>PESTO2022</td>
+<td style="text-align: right;">599</td>
+</tr>
+<tr class="even">
+<td>PRJNA807732</td>
+<td>WANG2023, tidal, transgenerational</td>
+<td style="text-align: right;">289</td>
+</tr>
+<tr class="odd">
+<td>PRJNA682817</td>
+<td>ROBERTS2022, pH and ploidy</td>
+<td style="text-align: right;">160</td>
+</tr>
+<tr class="even">
+<td>PRJNA806944</td>
+<td>WHOI2022, gonad, low pH</td>
+<td style="text-align: right;">157</td>
+</tr>
+<tr class="odd">
+<td>PRJNA562805</td>
+<td>WANG2020, tidal heat</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr class="even">
+<td>PRJNA684407</td>
+<td>OUC2023, triploid gonad</td>
+<td style="text-align: right;">139</td>
+</tr>
+<tr class="odd">
+<td>PRJNA690951</td>
+<td>CIBNOR2021, heat (RRBS)</td>
+<td style="text-align: right;">137</td>
+</tr>
+<tr class="even">
+<td>PRJNA1113357</td>
+<td>OUC2025, <em>Vibrio alginolyticus</em>, gill</td>
+<td style="text-align: right;">118</td>
+</tr>
+<tr class="odd">
+<td>PRJNA678408</td>
+<td>UW2020, ploidy, desiccation and heat</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td>PRJNA291364</td>
+<td>PERPIGNAN2016, parental diuron</td>
+<td style="text-align: right;">96</td>
+</tr>
+<tr class="odd">
+<td>PRJNA833956</td>
+<td>OUC2024, growth strains</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr class="even">
+<td>PRJNA689936</td>
+<td>IOCAS2021, wild tidal</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr class="odd">
+<td>PRJNA173440</td>
+<td>WANG2014, first methylomes</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr class="even">
+<td>PRJNA213124</td>
+<td>ROBERTSLAB2013, epigenomics</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="odd">
+<td>PRJNA324546</td>
+<td>RIVIERE2017, development (MeDIP)</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td>PRJNA802599</td>
+<td>CEMM2023, 580-species RRBS (<em>C. gigas</em> runs only)</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="oyster-resilience-aree" class="level2">
+<h2 class="anchored" data-anchor-id="oyster-resilience-aree">Oyster resilience (AREE)</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Accession</th>
+<th>Study</th>
+<th style="text-align: right;">GB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PRJEB105019</td>
+<td>DECICOMP2025 (shared with White Whale)</td>
+<td style="text-align: right;">711</td>
+</tr>
+<tr class="even">
+<td>PRJEB81880</td>
+<td>VALDIVIESO2025 (shared with White Whale)</td>
+<td style="text-align: right;">625</td>
+</tr>
+<tr class="odd">
+<td>PRJNA1329250</td>
+<td>CALLA2026, OsHV</td>
+<td style="text-align: right;">244</td>
+</tr>
+<tr class="even">
+<td>PRJNA970954</td>
+<td>WANG2024, heat, gill</td>
+<td style="text-align: right;">162</td>
+</tr>
+<tr class="odd">
+<td>PRJNA562805</td>
+<td>WANG2020 (shared with White Whale)</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr class="even">
+<td>PRJNA909786</td>
+<td>SCHWANER2024, OA and <em>Vibrio</em></td>
+<td style="text-align: right;">85</td>
+</tr>
+<tr class="odd">
+<td>PRJNA826964</td>
+<td>IOCAS2022, OA and energy</td>
+<td style="text-align: right;">62</td>
+</tr>
+<tr class="even">
+<td>PRJNA951908</td>
+<td>LI2023, cold and growth, spat</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr class="odd">
+<td>PRJNA1244231</td>
+<td>IOCAS2026, ERK and heat, RNA-seq</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr class="even">
+<td>PRJNA1196326</td>
+<td>IOCAS2024, OA, transgenerational</td>
+<td style="text-align: right;">18</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="eastern-oyster-red-whale-and-pink-duck" class="level2">
+<h2 class="anchored" data-anchor-id="eastern-oyster-red-whale-and-pink-duck">Eastern oyster (Red Whale and Pink Duck)</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Accession</th>
+<th>Study</th>
+<th>Project</th>
+<th style="text-align: right;">GB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PRJNA1089235</td>
+<td>VENKATARAMAN2024, pCO2, gonad</td>
+<td>Red Whale</td>
+<td style="text-align: right;">616</td>
+</tr>
+<tr class="even">
+<td>PRJNA899931</td>
+<td>URI2022, nutrient enrichment, gut</td>
+<td>Pink Duck</td>
+<td style="text-align: right;">43</td>
+</tr>
+<tr class="odd">
+<td>PRJNA513384</td>
+<td>VENKATARAMAN2020, OA, gonad</td>
+<td>Red Whale</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table>
+<p>Red Whale also has <a href="https://gannet.fish.washington.edu/v1_web/project-red-whale/methylomes/">processed methylomes</a> on gannet for seven studies, including five whose reads are not in its folder.</p>
+</section>
+<section id="herring" class="level2">
+<h2 class="anchored" data-anchor-id="herring">Herring</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Accession</th>
+<th>Dataset</th>
+<th style="text-align: right;">GB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PRJNA642736</td>
+<td>Atlantic and Pacific, pools and individuals, 1979-2013</td>
+<td style="text-align: right;">2,548</td>
+</tr>
+<tr class="even">
+<td>PRJNA930418</td>
+<td>NW Atlantic</td>
+<td style="text-align: right;">1,252</td>
+</tr>
+<tr class="odd">
+<td>PRJNA972458</td>
+<td>Pacific, Canada and USA, 1991-2017</td>
+<td style="text-align: right;">983</td>
+</tr>
+<tr class="even">
+<td>PRJNA356817</td>
+<td>Atlantic, deep</td>
+<td style="text-align: right;">830</td>
+</tr>
+<tr class="odd">
+<td>PRJNA1137584</td>
+<td>Baltic, 2020-2022</td>
+<td style="text-align: right;">498</td>
+</tr>
+<tr class="even">
+<td>PRJEB32358</td>
+<td>Baltic, deep</td>
+<td style="text-align: right;">382</td>
+</tr>
+<tr class="odd">
+<td>PRJNA1356517</td>
+<td>Pacific, USA, 1996-2023</td>
+<td style="text-align: right;">270</td>
+</tr>
+<tr class="even">
+<td>PRJEB25669</td>
+<td>Faroe Islands, 2015-2017</td>
+<td style="text-align: right;">270</td>
+</tr>
+<tr class="odd">
+<td>PRJNA338612</td>
+<td>North Atlantic, 2014</td>
+<td style="text-align: right;">246</td>
+</tr>
+<tr class="even">
+<td>PRJNA1023520</td>
+<td>Fish with haplotype-resolved assemblies (truth set)</td>
+<td style="text-align: right;">215</td>
+</tr>
+<tr class="odd">
+<td>PRJNA179107</td>
+<td>Early Atlantic pools</td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr class="even">
+<td>PRJNA179110</td>
+<td>Early Atlantic pools</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr class="odd">
+<td>PRJNA179109</td>
+<td>Early Atlantic pools</td>
+<td style="text-align: right;">37</td>
+</tr>
+</tbody>
+</table>
+<p>Fourteen runs from the early pools were left out because the deposited files failed the mirror’s checks.</p>
+</section>
+<section id="eelgrass" class="level2">
+<h2 class="anchored" data-anchor-id="eelgrass">Eelgrass</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Accession</th>
+<th>Dataset</th>
+<th style="text-align: right;">GB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>201 BioProjects</td>
+<td>JGI range-wide panel, one BioProject per plant</td>
+<td style="text-align: right;">2,059</td>
+</tr>
+<tr class="even">
+<td>PRJNA887384</td>
+<td>Bodega Harbor and Tomales Bay, 240 plants</td>
+<td style="text-align: right;">794</td>
+</tr>
+<tr class="odd">
+<td>PRJNA891275</td>
+<td>Atlantic Canada, James Bay, New England, Vancouver</td>
+<td style="text-align: right;">443</td>
+</tr>
+<tr class="even">
+<td>PRJNA1237350</td>
+<td>California truth set</td>
+<td style="text-align: right;">329</td>
+</tr>
+<tr class="odd">
+<td>PRJNA41721</td>
+<td>v1/v2 reference clone</td>
+<td style="text-align: right;">270</td>
+</tr>
+<tr class="even">
+<td>PRJNA701932</td>
+<td>v3.1 reference clone</td>
+<td style="text-align: right;">208</td>
+</tr>
+<tr class="odd">
+<td>PRJNA806459</td>
+<td>Two Bodega Harbor clones in culture</td>
+<td style="text-align: right;">154</td>
+</tr>
+<tr class="even">
+<td>PRJNA972892</td>
+<td>Finnish clone, 5 ramets</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr class="odd">
+<td>PRJNA575339</td>
+<td>Finnish clone, 10 runs</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr class="even">
+<td>PRJNA887464</td>
+<td>Bodega Harbor common garden</td>
+<td style="text-align: right;">53</td>
+</tr>
+</tbody>
+</table>
+<p>This is the one mirror still going. Four datasets are not there yet:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Accession</th>
+<th>Dataset</th>
+<th style="text-align: right;">Expected GB</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PRJNA1029757</td>
+<td>Two Kiel seedlings</td>
+<td style="text-align: right;">225</td>
+<td>In progress</td>
+</tr>
+<tr class="even">
+<td>PRJNA557092</td>
+<td>Finnish clone, 27 runs</td>
+<td style="text-align: right;">722</td>
+<td>Queued</td>
+</tr>
+<tr class="odd">
+<td>PRJNA1025927</td>
+<td>Estonian and Kiel clonal lineages</td>
+<td style="text-align: right;">802</td>
+<td>Queued</td>
+</tr>
+<tr class="even">
+<td>PRJEB50028</td>
+<td>Norway</td>
+<td style="text-align: right;">136</td>
+<td>Failing checks from both ENA and NCBI</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lake-trout" class="level2">
+<h2 class="anchored" data-anchor-id="lake-trout">Lake trout</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>What</th>
+<th style="text-align: right;">GB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PRJNA795963</td>
+<td>RAD-seq, lean x siscowet families</td>
+<td style="text-align: right;">242</td>
+</tr>
+<tr class="even">
+<td>PRJNA1077361</td>
+<td>WGS, lean and siscowet</td>
+<td style="text-align: right;">218</td>
+</tr>
+<tr class="odd">
+<td>PRJNA682236</td>
+<td>RNA-seq</td>
+<td style="text-align: right;">161</td>
+</tr>
+<tr class="even">
+<td>PRJNA359354</td>
+<td>GBS, four ecotypes</td>
+<td style="text-align: right;">112</td>
+</tr>
+<tr class="odd">
+<td>PRJNA1565482</td>
+<td>RAD-seq, three ecotypes</td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr class="even">
+<td><code>hifi</code></td>
+<td>PacBio HiFi, eight fish</td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr class="odd">
+<td>PRJNA316738</td>
+<td>Liver RNA-seq, lean and siscowet</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="atlantic-salmon" class="level2">
+<h2 class="anchored" data-anchor-id="atlantic-salmon">Atlantic salmon</h2>
+<p>Eighteen head kidney WGBS libraries from the IPNV challenge, three groups of six, 85 GB.</p>
+</section>
+<section id="what-is-not-on-this-list" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-not-on-this-list">What is not on this list</h2>
+<p>Older datasets on gannet are not covered here, including Olympia oyster low-coverage WGS, Chilean oyster, <em>Mytilus</em>, sea lice and cod. Neither are results, such as alignments, methylomes and copy number calls. Those are linked from the project dashboards.</p>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Genomics</category>
+  <category>Computing</category>
+  <guid>https://sr320.github.io/tumbling-oysters/posts/103-gannet-datasets/</guid>
+  <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Screening Public Sea Star Data for Vibrio pectenicida</title>
   <dc:creator>Steven Roberts</dc:creator>
@@ -4838,189 +5398,6 @@ font-style: inherit;">'</span> output/12-compare-genomes/assembly_stats.tsv</spa
   <guid>https://sr320.github.io/tumbling-oysters/posts/83-mytilus-reboot/</guid>
   <pubDate>Wed, 08 Jul 2026 07:00:00 GMT</pubDate>
   <media:content url="https://sr320.github.io/tumbling-oysters/posts/83-mytilus-reboot/images/clipboard-625479505.png" medium="image" type="image/png" height="115" width="144"/>
-</item>
-<item>
-  <title>Two-Genome Evidence</title>
-  <dc:creator>Steven Roberts</dc:creator>
-  <link>https://sr320.github.io/tumbling-oysters/posts/82-trout-recip-pav/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<p><a href="https://robertslab.github.io/resources/Agentic-Coding-Tools/#five-level-rubric"><img src="https://img.shields.io/badge/AI%20Use-Level%202%20Drafting%2FCoding-yellowgreen" alt="AI Use Level 2: AI-assisted drafting or coding"></a></p>
-<section id="where-we-left-off" class="level2">
-<h2 class="anchored" data-anchor-id="where-we-left-off">Where we left off</h2>
-<p>In <a href="23.1-genome-sv-map.qmd">23.1</a> we built the first whole-genome map of how the <strong>lean</strong> and <strong>siscowet</strong> lake trout genomes are structurally rearranged. But almost every biological result in this project so far — differentially methylated regions, presence/absence variation (PAV), candidate genes — was measured against a single <strong>lean-background reference genome</strong>. That builds in a bias: because the reference is more closely related to lean, anything “siscowet-specific” looks inflated simply because siscowet is further from the reference, not necessarily because the biology is stronger.</p>
-<p>Now that we have each ecotype’s <em>own</em> assembled genome, this round of work (scripts <a href="23.3-sisco-sv-repair.py">23.3</a> → <a href="23.6-integrate-phase2.py">23.6</a>) re-does the key comparisons <strong>on native coordinates</strong> and <strong>in both directions</strong>, then asks a sharper question: <em>which findings still hold up when the reference bias is removed?</em></p>
-</section>
-<section id="first-a-snag-we-had-to-fix" class="level2">
-<h2 class="anchored" data-anchor-id="first-a-snag-we-had-to-fix">First, a snag we had to fix</h2>
-<p>Before building anything new, we discovered that one Phase-1 comparison — siscowet-vs-reference — had silently failed. The variant caller (SyRI) had quit with “unequal number of chromosomes.” The cause turned out to be small and specific: the scaffolding step had accidentally glued a 15 kb siscowet fragment onto the reference <strong>mitochondrion</strong> (a tiny 16 kb “extra chromosome”), leaving siscowet with 43 chromosomes to the reference’s 42. Lean happened to dodge this, which is why only siscowet broke.</p>
-<p>The fix (<a href="23.3-sisco-sv-repair.py">23.3</a>) was to drop that stray mitochondrial piece and re-run the comparison. With siscowet’s structural variants finally in hand, we re-ran the cross-check from <a href="23.2-sv-pav-crossvalidate.py">23.2</a> — and it now covers <strong>both</strong> ecotypes symmetrically:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Ecotype</th>
-<th>PAV-flagged regions</th>
-<th>Confirmed by SyRI</th>
-<th>Fraction confirmed</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>lean insertions</td>
-<td>770,891</td>
-<td>141,159</td>
-<td>18.3%</td>
-</tr>
-<tr class="even">
-<td>lean deletions</td>
-<td>225,337</td>
-<td>45,948</td>
-<td>20.4%</td>
-</tr>
-<tr class="odd">
-<td><strong>siscowet insertions</strong></td>
-<td>1,086,799</td>
-<td>191,266</td>
-<td><strong>17.6%</strong></td>
-</tr>
-<tr class="even">
-<td><strong>siscowet deletions</strong></td>
-<td>245,906</td>
-<td>46,136</td>
-<td><strong>18.8%</strong></td>
-</tr>
-</tbody>
-</table>
-<p>The siscowet numbers land right next to lean’s — reassuring, because a lopsided result would have hinted the fix left something crooked. We also patched the original scaffolding step so the mitochondrion can never sneak back in.</p>
-</section>
-<section id="reciprocal-pav-reading-each-genome-in-the-others-mirror" class="level2">
-<h2 class="anchored" data-anchor-id="reciprocal-pav-reading-each-genome-in-the-others-mirror">Reciprocal PAV: reading each genome in the other’s mirror</h2>
-<p>“Presence/absence variation” asks a simple question: <em>is this chunk of DNA present in one fish but missing in the other?</em> The old approach mapped everyone’s reads onto the lean reference, so it always saw the world through a lean lens. The new approach (<a href="23.4-reciprocal-pav.py">23.4</a>) is <strong>reciprocal</strong>:</p>
-<ul>
-<li>We take <strong>lean’s</strong> sequencing reads and map them onto <strong>siscowet’s</strong> genome. Any stretch of the siscowet genome that lean’s reads <em>can’t</em> cover is sequence that siscowet has and lean lacks — measured against siscowet’s real genome, not a stand-in.</li>
-<li>Then we do the mirror image: <strong>siscowet’s</strong> reads onto <strong>lean’s</strong> genome.</li>
-</ul>
-<p>To be conservative, we only keep a region if <strong>all four fish</strong> of the querying ecotype agree it’s missing, <em>and</em> the DNA on either side is well-covered (so we know reads really do map there and it isn’t just an unmappable edge). That gives a clean, native-coordinate call for each ecotype:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Direction</th>
-<th>Sequence present in one ecotype, absent in the other</th>
-<th>Genes affected</th>
-<th>Novel sequence in the reads</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>lean reads → siscowet genome</td>
-<td>340 siscowet regions (0.70 Mb)</td>
-<td>71</td>
-<td>115,171 lean-specific clusters (10.3 Mb)</td>
-</tr>
-<tr class="even">
-<td>siscowet reads → lean genome</td>
-<td>343 lean regions (0.87 Mb)</td>
-<td>44</td>
-<td>175,748 siscowet-specific clusters (17.2 Mb)</td>
-</tr>
-</tbody>
-</table>
-<p>Two things stand out. The strict “present in one, absent in the other” regions are relatively few (~340 each way) — as expected once you demand agreement across all four fish and covered flanks. But the <strong>novel sequence</strong> each ecotype carries relative to the other is large: <strong>10–17 Mb</strong>, with siscowet carrying more, consistent with siscowet having the bigger genome overall.</p>
-</section>
-<section id="which-genes-are-ecotype-specific" class="level2">
-<h2 class="anchored" data-anchor-id="which-genes-are-ecotype-specific">Which genes are ecotype-specific?</h2>
-<p>Because both genomes were annotated from the same reference gene list, we can line up their gene catalogs directly (<a href="23.5-gene-set-ops.py">23.5</a>):</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Category</th>
-<th>Genes</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Shared (found in both ecotypes)</td>
-<td>50,379</td>
-</tr>
-<tr class="even">
-<td>Lean-only</td>
-<td>5,058</td>
-</tr>
-<tr class="odd">
-<td>Siscowet-only</td>
-<td>9,589</td>
-</tr>
-<tr class="even">
-<td>Copy-number different between ecotypes</td>
-<td>2,359</td>
-</tr>
-</tbody>
-</table>
-<p>The arithmetic closes exactly (shared + lean-only = lean’s total; shared + siscowet-only = siscowet’s total), a good internal consistency check. Most copy-number differences are in repetitive families (tRNA genes and the like), which is expected and easy to set aside when looking for trait-relevant signals.</p>
-</section>
-<section id="putting-it-all-together-and-what-survives" class="level2">
-<h2 class="anchored" data-anchor-id="putting-it-all-together-and-what-survives">Putting it all together — and what survives</h2>
-<p>Finally (<a href="23.6-integrate-phase2.py">23.6</a>) we asked, for every gene: <em>how many independent lines of evidence say it differs between the ecotypes?</em> We tallied six — the two new native ones (reciprocal PAV, ecotype-only presence), copy-number change, structural variants, differential methylation, and the old reference-based PAV.</p>
-<p><strong>2,895 genes are now supported by at least two independent lines, including at least one of the new native lines</strong> — meaning they are no longer single-reference associations. 109 genes carry three or more lines (histone clusters, ADAMTS proteases, ABC transporters, a corticotropin-releasing-factor receptor, and others).</p>
-<p>Then the sharpest test. This project has two long-standing candidate stories: a <strong>lipid/buoyancy</strong> signal (siscowet are the fat, deep-water fish) and a <strong>calcium-transport/depth-adaptation</strong> signal. We re-ran the gene-set enrichment on the native, two-genome gene sets to see which survives:</p>
-<ul>
-<li><strong>The calcium signal holds up strongly.</strong> Genes present in lean but not siscowet are significantly enriched for <strong>voltage-gated calcium channel activity</strong> (FDR 9 × 10⁻⁴) and <strong>calcium ion transport</strong> (FDR 9 × 10⁻³); reciprocal-PAV genes are enriched for calcium ion binding.</li>
-<li><strong>The lipid/buoyancy signal does not.</strong> No lipid- or buoyancy-related category reached significance in any of the native two-genome sets.</li>
-</ul>
-<p>That is an honest and important result: the depth-adaptation (calcium) story is robust to removing the reference bias, while the lipid story appears to have been at least partly an artifact of measuring everything against a lean-background reference. It should be treated cautiously until the next phases weigh in.</p>
-</section>
-<section id="where-to-explore" class="level2">
-<h2 class="anchored" data-anchor-id="where-to-explore">Where to explore</h2>
-<p>The ecotype-specific gene lists are the natural starting point (each row has the gene ID, symbol, product name, copy number, and a GO-term count):</p>
-<ul>
-<li>Genes present in <strong>lean but not siscowet</strong> — <a href="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-gene-sets/lean_only.tsv">lean_only.tsv</a> (5,058 genes)</li>
-<li>Genes present in <strong>siscowet but not lean</strong> — <a href="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-gene-sets/siscowet_only.tsv">siscowet_only.tsv</a> (9,589 genes)</li>
-<li><strong>Copy-number differences</strong> between the ecotypes — <a href="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-gene-sets/cnv.tsv">cnv.tsv</a> (2,359 genes) — and <a href="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-gene-sets/shared.tsv">shared.tsv</a> for contrast</li>
-</ul>
-<p>In the “-only” tables an <code>in_{other}_unmapped = Y</code> flag means the other assembly independently confirms the gene failed to transfer, so those rows are the most confident calls — a good filter to start from.</p>
-<p>Two complementary views for going deeper:</p>
-<ul>
-<li><strong>Read-based ecotype-specific genes</strong> (genes inside regions genuinely uncovered by the <em>other</em> ecotype’s sequencing reads, a different signal than annotation) — <a href="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-reciprocal-pav/lean_specific.genes.tsv">lean_specific.genes.tsv</a> and <a href="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-reciprocal-pav/siscowet_specific.genes.tsv">siscowet_specific.genes.tsv</a>. A gene appearing here <strong>and</strong> in the gene-set list above is the strongest case.</li>
-<li><strong>Everything joined</strong> — one row per gene with all six evidence flags and an <code>n_lines</code> count: <a href="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-integration/two_genome_candidates.tsv">two_genome_candidates.tsv</a> (≥2 lines incl.&nbsp;a native line) and the full <a href="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-integration/gene_evidence_matrix.tsv">gene_evidence_matrix.tsv</a>. The re-run enrichment results, including the calcium-vs-lipid test, are in <a href="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-integration/">analyses/23-integration/</a>.</li>
-</ul>
-</section>
-<section id="why-this-matters" class="level2">
-<h2 class="anchored" data-anchor-id="why-this-matters">Why this matters</h2>
-<p>This round converts “single-reference associations” into <strong>two-genome evidence</strong>. For the first time we can say which ecotype differences are visible from <em>both</em> genomes’ points of view, rank candidate genes by how many independent methods flag them, and — crucially — see which of our prior headline findings survive once the built-in reference bias is stripped out.</p>
-</section>
-<section id="whats-next" class="level2">
-<h2 class="anchored" data-anchor-id="whats-next">What’s next</h2>
-<ul>
-<li><strong>Phase 3 — ecotype-native methylation.</strong> Re-call DNA methylation with each ecotype’s reads mapped to its <em>own</em> genome, then compare on shared coordinates, to see which of the original 302 differentially methylated regions are real versus reference artifacts. The calcium-vs-lipid result above is exactly the kind of thing native methylation can corroborate or overturn.</li>
-<li>Fold the reciprocal-PAV and two-genome candidate tracks into the genome browsers alongside the synteny and SV views.</li>
-</ul>
-<p>The large intermediate files (the 8 read-to-genome alignments, full coverage tables, etc.) are too big for GitHub; the committed outputs are the analysis tables in <code>analyses/23-reciprocal-pav/</code>, <code>analyses/23-gene-sets/</code>, and <code>analyses/23-integration/</code>.</p>
-
-
-</section>
-
- ]]></description>
-  <category>Genomics</category>
-  <category>Computing</category>
-  <guid>https://sr320.github.io/tumbling-oysters/posts/82-trout-recip-pav/</guid>
-  <pubDate>Tue, 07 Jul 2026 07:00:00 GMT</pubDate>
-  <media:content url="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-lake-trout/analyses/23-genome-sv/plots/03_plotsr_lean_vs_sisco.png" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
