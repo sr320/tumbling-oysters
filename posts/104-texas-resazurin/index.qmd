@@ -1,0 +1,106 @@
+---
+title: "Resazurin Assay on Texas Oysters"
+description: "Seed (1-2 mm) in a 96-well plate and adults (20-40 mm) in cups, read over three hours"
+categories: ["Aquaculture"] #choose "Aquaculture", "Computing", "Epigenetics", "Genomics", "Lab Updates", "Reading Notes", "Transcriptomics"
+#citation:
+date: 12-18-2026
+image: "images/seed-plate.jpg"
+author:
+  - name: Steven Roberts
+    url:
+    orcid: 0000-0001-8302-1138
+    affiliation: Professor, UW - School of Aquatic and Fishery Sciences
+    affiliation-url: https://robertslab.info
+  #url:  # self-defined
+draft: false # setting this to `true` will prevent your post from appearing on your listing page until you're ready!
+format:
+  html:
+    toc: true            # ← enable TOC
+    toc-location: left   # or: right, body
+    toc-depth: 3         # how many heading levels to show
+    code-fold: FALSE
+    code-tools: true
+    code-copy: true
+    highlight-style: github
+    code-overflow: wrap
+#runtime: shiny
+---
+
+<a href="https://robertslab.github.io/resources/Agentic-Coding-Tools/#five-level-rubric"><img src="https://img.shields.io/badge/AI%20Use-Level%202%20Drafting%2FCoding-yellowgreen" alt="AI Use Level 2: AI-assisted drafting or coding"/></a>
+
+Yesterday (December 17) I ran a quick resazurin assay on the oysters we got from Texas. There were two size classes: seed at about 1 to 2 mm and adults at about 20 to 40 mm.
+
+![](images/seed-whiteboard.jpg)
+
+## Setup
+
+**Seed (1-2 mm):** one oyster per well in a 96-well plate, rows A and B (24 wells). Wells C1 to C5 were resazurin only, as blanks.
+
+![](images/seed-plate.jpg)
+
+**Adults (20-40 mm):** one oyster per 10 oz plastic cup with 20 mL resazurin. Six cups (1, 6, 7, 8, 9, 10).
+
+![](images/adult-cups.jpg)
+
+![](images/adult-cups-overhead.jpg)
+
+Plate and cups went into the incubator between reads.
+
+![](images/incubator.jpg)
+
+![](images/cups-resazurin.jpg)
+
+At each time point I pulled an aliquot from each cup into a new row of a separate plate (row A = 1 h, row B = 2 h, row C = 2.5 h) and re-read the whole plate.
+
+All reads on the Synergy HTX, fluorescence endpoint, Ex 528/20, Em 590/20, gain 35, top optics.
+
+| Read       | Clock time | Plate | Reader temp (°C) |
+|------------|------------|-------|------------------|
+| Seed T0    | 11:24      | 1     | 20.2             |
+| Seed T1    | 12:26      | 2     | 21.8             |
+| Adult T1   | 13:03      | 3     | 22.7             |
+| Seed T2    | 13:24      | 4     | 23.1             |
+| Adult T2   | 14:01      | 5     | 23.5             |
+| Seed T3    | 14:25      | 6     | 23.7             |
+| Adult T2.5 | 14:36      | 7     | 23.7             |
+
+Raw files are in `data/` (`ts` = seed, `tA` = adult, number = hours).
+
+## Results
+
+![](images/resazurin_fluorescence.png)
+
+(a) Seed: thin lines are the 24 individual wells, the bold line is their median, dashed is the mean of the 5 resazurin-only blank wells. (b) Adults, log scale: one line per cup; each point is the aliquot read at that time. Plotted with `fluorescence_plots.py` from the files in `data/`.
+
+### Seed
+
+| Time (h) | Mean  | SD   | Median | Range         | Blank (C1-C5) |
+|----------|-------|------|--------|---------------|---------------|
+| 0        | 748   | 199  | 671    | 574 to 1405   | 545           |
+| 1        | 8079  | 3985 | 7343   | 3363 to 19365 | 398           |
+| 2        | 15014 | 7484 | 13578  | 5570 to 32411 | 440           |
+| 3        | 17953 | 7169 | 17334  | 7173 to 31379 | 398           |
+
+Every seed well came up well above the blanks within an hour. Signal roughly doubled from 1 to 2 h, then slowed: the median well rose about 27% from 2 to 3 h, and 2 of 24 wells (A5, B3, the two brightest) read slightly lower at 3 h than at 2 h. Looks like the brightest wells are near saturation by 2 h, so 1 to 2 h is probably the useful window for seed at this density.
+
+There is a lot of well-to-well spread (CV about 40-50%), with about a 5-fold range between the lowest and highest wells at each time point. Some of that is probably size within the 1-2 mm batch.
+
+### Adults
+
+| Cup column    | 1    | 2    | 3    | 4     | 5    | 6    |
+|---------------|------|------|------|-------|------|------|
+| 1 h (row A)   | 1010 | 821  | 1090 | 792   | 1194 | 1131 |
+| 2 h (row B)   | 1491 | 1175 | 1634 | 11991 | 1990 | 1677 |
+| 2.5 h (row C) | 1756 | 1381 | 1898 | 19590 | 2215 | 2048 |
+
+(values from the final read of Plate 7; earlier reads of the same rows were up to about 15% higher, so the signal drops a little with each re-read)
+
+Adults are much slower per mL than seed, which makes sense with one animal in 20 mL. Five of the six cups crept up from about 1050 at 1 h to about 1860 at 2.5 h. The cup in column 4 is the outlier: it was the lowest at 1 h, then jumped to about 12,000 at 2 h and 19,600 at 2.5 h. Need to check whether that oyster was gaping or whether something else (fouling, a cracked shell, bacteria) was going on in that cup.
+
+No T0 or blank for the adults, so the background has to be borrowed from the seed plate blanks (about 400-550).
+
+## Notes for next time
+
+-   Read adults out to 3-4 h and take a T0 aliquot plus a resazurin-only cup as a blank.
+-   Record which cup goes into which column.
+-   Seed: consider stopping at 2 h, or lowering the gain, to stay out of the saturated range.
