@@ -778,10 +778,104 @@
   <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
 </item>
 <item>
-  <title></title>
+  <title>El Niño Pilot: Reading Grace’s Summary</title>
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://sr320.github.io/tumbling-oysters/posts/102-el-nino-pilot/</link>
-  <description><![CDATA[ undefined ]]></description>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><a href="https://robertslab.github.io/resources/Agentic-Coding-Tools/#five-level-rubric"><img src="https://img.shields.io/badge/AI%20Use-Level%202%20Drafting%2FCoding-yellowgreen" alt="AI Use Level 2: AI-assisted drafting or coding"></a></p>
+<section id="credit-where-its-due" class="level2">
+<h2 class="anchored" data-anchor-id="credit-where-its-due">Credit where it’s due</h2>
+<p>This post is entirely a read of <a href="https://grace-ac.github.io/El-nino-summary/">Grace Crandall’s “Oyster El Niño Summary”</a>, posted October 20, 2026. The experiment, the daily checks, the logs, and the figures are hers (with Ariana, Chris, and B). Go read the original — what follows is just my notes on it.</p>
+</section>
+<section id="the-pilot" class="level2">
+<h2 class="anchored" data-anchor-id="the-pilot">The pilot</h2>
+<p>Two tanks, set up September 11 by Grace and Ariana (<a href="https://ahuffmyer.github.io/posts/2026-09-11-el-nino-pilot-setup.html">Ariana’s setup post</a>):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>treatment</th>
+<th>temp</th>
+<th>salinity</th>
+<th>feeding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>El Niño</td>
+<td>26 C</td>
+<td>30 psu</td>
+<td>1x/week</td>
+</tr>
+<tr class="even">
+<td>Control</td>
+<td>18 C</td>
+<td>20 psu</td>
+<td>3x/week</td>
+</tr>
+</tbody>
+</table>
+<p>Five bags per tank, 50 oysters per bag, labeled by family group — 250 oysters per tank. Temperature and salinity checked daily through 9/17, mortality checks through 9/21.</p>
+<p><img src="https://sr320.github.io/tumbling-oysters/posts/102-el-nino-pilot/images/elnino-setup.jpg" class="img-fluid"></p>
+<p>The longer-term design is 10 days of exposure before outplanting for a couple of weeks. This was the pilot to see whether the conditions hold and the animals survive them.</p>
+</section>
+<section id="conditions-as-delivered" class="level2">
+<h2 class="anchored" data-anchor-id="conditions-as-delivered">Conditions as delivered</h2>
+<p>Neither tank held its target, and the two missed in opposite directions.</p>
+<p><img src="https://sr320.github.io/tumbling-oysters/posts/102-el-nino-pilot/images/elnino-tempsal-chart.png" class="img-fluid"></p>
+<p>The El Niño tank started at 26 C and settled around 21–22 C for most of the week, while its salinity climbed from 31 to 36 psu before dropping back to 31 on 9/17 — consistent with evaporation concentrating the tank and then a water change. The control tank drifted the other way: temperature fell from 19 C to about 13.5 C by 9/14 and stayed there, so the contrast was closer to 21 vs 13 C than the intended 26 vs 18. Control salinity sat at 19–20 psu, which is the one number that landed on target.</p>
+<p>Worth noting that the delivered El Niño treatment was <em>milder</em> in temperature than designed and <em>more extreme</em> in salinity.</p>
+</section>
+<section id="what-happened" class="level2">
+<h2 class="anchored" data-anchor-id="what-happened">What happened</h2>
+<p><img src="https://sr320.github.io/tumbling-oysters/posts/102-el-nino-pilot/images/elnino-survival-chart.png" class="img-fluid"></p>
+<p>All six El Niño families collapsed. OA_06 through OA_10 fall steadily from 9/11 and are at roughly 0–10% survival by 9/18, essentially flat thereafter; OA_15 drops to about 0.64 by 9/18. The six control families stay between 0.88 and 1.00 for the whole period. There is no overlap between the two groups and no obvious family ranking within the El Niño tank — they all went.</p>
+<p>Grace flags two caveats in her own post that are worth repeating here:</p>
+<ul>
+<li>Measured temperature and salinity drifted from the targets, as above. So “26 C / 30 psu” is a nominal treatment, not a delivered one.</li>
+<li>Some mortality counts look wrong. OA_06 ends slightly below zero survival, which she attributes to a few miscounted oysters.</li>
+</ul>
+<p>No statistics, no effect sizes — appropriately, since this is a pilot with n=1 tank per treatment. The tank is the experimental unit here, so family-level differences in mortality can’t be separated from tank effects.</p>
+</section>
+<section id="what-i-take-from-it" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-take-from-it">What I take from it</h2>
+<p>The useful result of a pilot is usually a design change, and this one points at a few.</p>
+<p><strong>The treatment is past the point of interest.</strong> Near-total mortality in every family by day 7 means the exposure isn’t resolving variation in tolerance — it’s just lethal, and it got there well before the 10 days the real design calls for. Sobering that it did this at a delivered 21–22 C rather than the intended 26 C. Either back off, or shorten the exposure a lot.</p>
+<p><strong>Temperature and salinity are confounded with feeding here.</strong> The El Niño tank got warmer, saltier, <em>and</em> less food — and given how modest the realized temperature difference was, the 36 psu excursion and the once-weekly feeding are at least as plausible as heat for what killed these animals. Any of the three could be driving it. That’s a defensible choice for a pilot meant to mimic a scenario, but when this becomes the real experiment it’s worth deciding whether the question is about El Niño conditions as a package or about temperature specifically.</p>
+<p><strong>Sort out the counting, and close the monitoring gap.</strong> Negative survival is a bookkeeping problem, not a biology problem, and it’s much cheaper to fix now than after a 10-day exposure with outplanting behind it. The temperature and salinity record also stops on 9/17 while mortality runs to 9/21, so the conditions during the last and most lethal stretch aren’t documented.</p>
+<p>All three figures above are Grace’s, reproduced from her post.</p>
+</section>
+<section id="a-simpler-next-experiment" class="level2">
+<h2 class="anchored" data-anchor-id="a-simpler-next-experiment">A simpler next experiment</h2>
+<p>Here’s what I’d run next. One family, three temperatures, two weeks. The goal is narrow on purpose: find an exposure that kills <em>some</em> oysters rather than all of them, and know that temperature is what did it.</p>
+<p><strong>One factor.</strong> Temperature only. Salinity at 20 psu and feeding 3x/week held common across every tank. The pilot’s package treatment told us the package is lethal; it can’t say whether that was heat, the 36 psu excursion, or once-weekly feeding. Salinity gets its own run later if this one warrants it.</p>
+<p><strong>One family.</strong> Dropping to a single family is what buys the replication — all the animals go into answering one question instead of six. Family differences are the eventual point, but they’re unanswerable until we know what exposure leaves survivors to differ. Which family is worth a conversation: OA_15 held on longest in the pilot, which makes it the one most likely to produce a graded response rather than a cliff, but its line only starts on 9/16 so I’d want to look at the raw sheet before settling on it.</p>
+<p><strong>Three temperatures, two tanks each.</strong> 18, 22, 26 C — control, the gap the pilot skipped over, and the original target. Six tanks, so tank is replicated within treatment and tank effects can finally be separated from treatment effects. That separation is the single biggest thing the pilot was missing.</p>
+<p><strong>30 oysters per tank</strong>, bagged, assigned at random: 180 animals total. Smaller than the pilot and spread across a real design.</p>
+<p><strong>Fourteen days, counted daily.</strong> Mortality every day in every tank with no gaps, and a count sheet set up so a bag’s cumulative deaths can’t exceed what went in. Temperature and salinity logged for the full 14 days — ideally a logger per tank, given how far the pilot tanks drifted between spot checks.</p>
+<p><strong>What success looks like.</strong> Survival high at 18 C, low at 26 C, and 22 C somewhere in between. The 22 C result is really what this experiment is for: the pilot’s tanks sat at 21–22 C for most of a week and everything died, so if 22 C here is survivable, something other than temperature was doing the killing.</p>
+<p><strong>What would make me rethink.</strong> If 22 and 26 both go to near-total mortality, the interesting range is below 22 and the next run is 18/20/22. If nothing dies at 26 C, then the pilot’s mortality was salinity or starvation, and the whole line of questioning moves.</p>
+<p>Two things to settle before setting it up: whether six tanks at three setpoints is feasible with the chillers and heaters on hand, and what the animals’ holding history is — the pilot families went into a 26 C tank from some prior condition, and if that transition was abrupt it’s part of the story.</p>
+</section>
+<section id="links-from-graces-post" class="level2">
+<h2 class="anchored" data-anchor-id="links-from-graces-post">Links from Grace’s post</h2>
+<ul>
+<li><a href="https://docs.google.com/spreadsheets/d/1tch8kVz8yiqR6oj9pwTHB4RDUDN6DQ9MfLTXAMCRxPY/edit?gid=0#gid=0">Temperature and salinity log</a></li>
+<li><a href="https://docs.google.com/spreadsheets/d/1tch8kVz8yiqR6oj9pwTHB4RDUDN6DQ9MfLTXAMCRxPY/edit?gid=1927145502#gid=1927145502">Mortality log</a></li>
+<li><a href="https://grace-ac.github.io/oysterbucket-checks/">Grace’s oyster bucket check log</a></li>
+<li>B Roberts on the mortality checks: <a href="https://genefish.wordpress.com/2026/09/18/checking-oyster-mortality-in-el-nino-experiment/">Sept 18</a>, <a href="https://genefish.wordpress.com/2026/09/21/sept-21st-oyster-inventory-combining-el-nino-bags-and-resazurin-assays/">Sept 21</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
   <category>Aquaculture</category>
   <category>Reading Notes</category>
   <guid>https://sr320.github.io/tumbling-oysters/posts/102-el-nino-pilot/</guid>
@@ -2438,18 +2532,6 @@ Updated with corrected sample identities
   <guid>https://sr320.github.io/tumbling-oysters/posts/96-trout-lean-baseline/</guid>
   <pubDate>Fri, 16 Oct 2026 07:00:00 GMT</pubDate>
   <media:content url="https://sr320.github.io/tumbling-oysters/posts/96-trout-lean-baseline/images/plotsr_lean_vs_ref.png" medium="image" type="image/png" height="121" width="144"/>
-</item>
-<item>
-  <title></title>
-  <dc:creator>Steven Roberts</dc:creator>
-  <link>https://sr320.github.io/tumbling-oysters/posts/94-ochil-wgbs-methylation/</link>
-  <description><![CDATA[ undefined ]]></description>
-  <category>Epigenetics</category>
-  <category>Genomics</category>
-  <category>Computing</category>
-  <guid>https://sr320.github.io/tumbling-oysters/posts/94-ochil-wgbs-methylation/</guid>
-  <pubDate>Sat, 10 Oct 2026 07:00:00 GMT</pubDate>
-  <media:content url="https://sr320.github.io/tumbling-oysters/posts/94-ochil-wgbs-methylation/images/gn020540-methylation.png" medium="image" type="image/png" height="69" width="144"/>
 </item>
 <item>
   <title>Chilean vs Olympia Oyster Methylation, and What Sits Inside GN020540</title>
@@ -5329,6 +5411,79 @@ font-style: inherit;">'</span> output/12-compare-genomes/assembly_stats.tsv</spa
   <guid>https://sr320.github.io/tumbling-oysters/posts/85-och-genome-compare/</guid>
   <pubDate>Thu, 20 Aug 2026 07:00:00 GMT</pubDate>
   <media:content url="https://gannet.fish.washington.edu/v1_web/owlshell/bu-github/project-ostrea-chil/output/12-compare-genomes/plots/assembly1_vs_hapb.svg" medium="image" type="image/svg+xml"/>
+</item>
+<item>
+  <title>What Genes Reveal About Sea Star Wasting Disease</title>
+  <dc:creator>Steven Roberts</dc:creator>
+  <link>https://sr320.github.io/tumbling-oysters/posts/85-seastar-wasting-go/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><a href="https://robertslab.github.io/resources/Agentic-Coding-Tools/#five-level-rubric"><img src="https://img.shields.io/badge/AI%20Use-Level%202%20Drafting%2FCoding-yellowgreen" alt="AI Use Level 2: AI-assisted drafting or coding"></a></p>
+<section id="the-short-version" class="level2">
+<h2 class="anchored" data-anchor-id="the-short-version">The short version</h2>
+<p>Sea star wasting disease has wiped out huge numbers of sea stars along the Pacific coast over the last decade. The sunflower star was hit so hard it is now considered critically endangered. We have been trying to understand what is happening <em>inside</em> the animals as they get sick — and whether different kinds of sea stars fall ill in the same way.</p>
+<p>This post walks through a small piece of that: I took the genes that change when three sea star species are exposed to the disease and asked a simple question — <strong>what jobs do those genes do, and do the three species share the same response?</strong></p>
+</section>
+<section id="what-we-were-looking-at" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-were-looking-at">What we were looking at</h2>
+<p>When a cell is under stress, it turns some genes up and turns others down. By sequencing the RNA from healthy animals and disease-exposed animals, we can find the genes whose activity changes — the “differentially expressed genes,” or DEGs. Here I used the day-12 DEGs from three species:</p>
+<ul>
+<li><strong>Sunflower star</strong> (<em>Pycnopodia helianthoides</em>) — ~6,200 genes changed</li>
+<li><strong>Ochre star</strong> (<em>Pisaster ochraceus</em>) — ~6,800 genes changed</li>
+<li><strong>Leather star</strong> (<em>Dermasterias imbricata</em>) — ~3,400 genes changed</li>
+</ul>
+<p>A long list of genes is hard to interpret on its own. So instead of reading it gene by gene, I grouped the genes by what they <em>do</em> — the biological jobs they are known to perform. Every gene comes with a set of standardized “Gene Ontology” labels (things like <em>stress response</em>, <em>protein recycling</em>, <em>cell-to- cell adhesion</em>). If a particular job shows up among the disease-response genes far more often than you’d expect by chance, that job is probably part of how the animal reacts to the disease. Statisticians call this <strong>enrichment</strong>; think of it as spotting which topics come up suspiciously often in a stack of documents.</p>
+<p>One extra step matters here. To compare across three very different species, I only used genes that could be matched to a shared gene family (an “ortholog”) across the animals — so I was comparing like with like, not one species’ unique genes against another’s.</p>
+</section>
+<section id="the-headline-a-small-shared-core" class="level2">
+<h2 class="anchored" data-anchor-id="the-headline-a-small-shared-core">The headline: a small shared core</h2>
+<p>Each species had its own long list of over-represented functions — 448 in the sunflower star, 536 in the ochre star, and 348 in the leather star. Most of that was species-specific. But <strong>eight functions were over-represented in all three species at once.</strong> That shared core is the most interesting result, because a response common to three separate animals is more likely to be central to the disease itself rather than a quirk of one species.</p>
+<p><img src="https://sr320.github.io/tumbling-oysters/posts/85-seastar-wasting-go/images/shared_functions_all3species.png" class="img-fluid"></p>
+<p>These eight shared jobs sketch a coherent picture of cells in distress:</p>
+<ul>
+<li><strong>Stress granule assembly</strong> — a classic emergency response where a cell hits pause on normal protein-making to ride out stress.</li>
+<li><strong>Protein kinase activity</strong> (two related entries) — the cell’s signaling switches, used to relay “something is wrong” messages.</li>
+<li><strong>Ubiquitin-ligase adaptor activity</strong> — part of the machinery that tags damaged proteins for disposal.</li>
+<li><strong>trans-Golgi network</strong> and <strong>axon cytoplasm</strong> — the cell’s shipping-and- sorting department and internal transport.</li>
+<li><strong>Adherens junction organization</strong> — the molecular velcro that holds neighboring cells together (relevant for an animal that literally falls apart).</li>
+<li><strong>PPAR signaling</strong> — a pathway that manages fat and energy metabolism.</li>
+</ul>
+<p>Taken together: stress signaling ramps up, protein quality-control kicks in, and the systems that keep tissues glued together and running get disturbed — in all three species.</p>
+</section>
+<section id="each-species-in-more-detail" class="level2">
+<h2 class="anchored" data-anchor-id="each-species-in-more-detail">Each species in more detail</h2>
+<p>The full enrichment results for each species are below. Each dot is a biological function; the further right and the larger/brighter the dot, the more strongly that function stood out among the disease-response genes. In the sunflower star, protein-building and ribosome machinery dominate — a strong sign of cells overhauling their protein production.</p>
+<p><strong>Sunflower star</strong></p>
+<p><img src="https://sr320.github.io/tumbling-oysters/posts/85-seastar-wasting-go/images/sunflower_dotplot.png" class="img-fluid"></p>
+<p><strong>Ochre star</strong></p>
+<p><img src="https://sr320.github.io/tumbling-oysters/posts/85-seastar-wasting-go/images/ochre_dotplot.png" class="img-fluid"></p>
+<p><strong>Leather star</strong></p>
+<p><img src="https://sr320.github.io/tumbling-oysters/posts/85-seastar-wasting-go/images/leather_dotplot.png" class="img-fluid"></p>
+</section>
+<section id="the-bigger-picture" class="level2">
+<h2 class="anchored" data-anchor-id="the-bigger-picture">The bigger picture</h2>
+<p>Two things stand out. First, the three sea stars mostly respond in their <em>own</em> ways — over a thousand of the enriched functions were unique to a single species. Second, underneath all that variation sits a small, shared set of stress- and protein-handling responses that every species turns to. If we want to understand what sea star wasting disease does at its core, that shared eight is a good place to keep looking.</p>
+</section>
+<section id="notes-on-how-this-was-done" class="level2">
+<h2 class="anchored" data-anchor-id="notes-on-how-this-was-done">Notes on how this was done</h2>
+<p>The analysis lives in the <code>project-pycno-multispecies-2023</code> repository under <code>code/38-degs-orth-GOenrichment.Rmd</code>, with all result tables and figures in <code>output/38-degs-orth-GOenrichment/</code>. Under the hood it is a standard over-representation test (<code>topGO</code>, Fisher’s exact test) run separately for each species across the three Gene Ontology branches — biological process, molecular function, and cellular component. The background set was each species’ full set of annotated, ortholog-matched genes, so “enriched” means <em>more than expected relative to that animal’s own genome</em>, not relative to some other species.</p>
+<p>The day-12 differentially expressed gene lists and the ortholog assignments come from earlier steps in the same project. This post covers the functional- enrichment layer on top of that work.</p>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Transcriptomics</category>
+  <category>Genomics</category>
+  <guid>https://sr320.github.io/tumbling-oysters/posts/85-seastar-wasting-go/</guid>
+  <pubDate>Fri, 10 Jul 2026 07:00:00 GMT</pubDate>
+  <media:content url="https://sr320.github.io/tumbling-oysters/posts/85-seastar-wasting-go/images/shared_functions_all3species.png" medium="image" type="image/png" height="83" width="144"/>
 </item>
 </channel>
 </rss>
